@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<body>
+
+    <!-- Fragmen Navbar untuk admin pages -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark" th:fragment="navbar">
+        <div class="container-fluid">
+            <!-- Brand logo/nama yang mengarah ke dashboard admin -->
+            <a class="navbar-brand" href="/admin/dashboard">Rental Admin</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <!-- Dropdown untuk manajemen Pelanggan -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownPelanggan" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Pelanggan
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdownPelanggan">
+                            <li><a class="dropdown-item" th:href="@{/admin/pelanggan}">Data Pelanggan</a></li>
+                            <li><a class="dropdown-item" th:href="@{/admin/tambah-pelanggan}">Tambah Pelanggan</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/admin/penyewaan}">Data Penyewaan</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/admin/tambah-penyewaan}">Tambah Penyewaan</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/admin/tambah-kendaraan}">Tambah Kendaraan</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav ms-auto">
+                    <!-- Menampilkan username pengguna yang sedang login -->
+                    <li class="nav-item">
+                        <span class="nav-link text-light">Welcome, <span sec:authentication="name"></span></span>
+                    </li>
+                    <!-- Form untuk Logout -->
+                    <li class="nav-item">
+                        <form th:action="@{/logout}" method="post">
+                            <button type="submit" class="btn btn-outline-light">Logout</button>
+                        </form>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+</body>
+
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Daftar Penyewaan</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container my-2">
+    <h1>Daftar Penyewaan</h1>
+    <a th:href="@{/penyewaan/tambah}" class="btn btn-primary btn-sm mb-3">Tambah Penyewaan</a>
+    <table class="table table-striped table-responsive-md">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nama Pelanggan</th>
+            <th>Merk Kendaraan</th>
+            <th>Plat Nomor</th>
+            <th>Durasi (Hari)</th>
+            <th>Total Biaya</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="penyewaan : ${listPenyewaan}">
+            <td th:text="${penyewaan.idPenyewaan}"></td>
+            <td th:text="${penyewaan.pelanggan.nama}"></td>
+            <td th:text="${penyewaan.kendaraan.merk}"></td>
+            <td th:text="${penyewaan.kendaraan.platNomor}"></td>
+            <td th:text="${penyewaan.durasiHari}"></td>
+            <td th:text="${penyewaan.totalBiaya}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Data Penyewaan - Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+    <div class="container mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2>Data Transaksi Penyewaan</h2>
+            </div>
+
+        <div th:if="${#lists.isEmpty(listPenyewaan)}" class="alert alert-info">
+            Tidak ada transaksi penyewaan aktif saat ini.
+        </div>
+
+        <div th:unless="${#lists.isEmpty(listPenyewaan)}">
+            <table class="table table-striped table-bordered table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID Sewa</th>
+                        <th>Pelanggan</th>
+                        <th>Kendaraan</th>
+                        <th>Plat Nomor</th>
+                        <th>Tgl Sewa</th>
+                        <th>Tgl Kembali</th>
+                        <th>Durasi</th>
+                        <th>Total Biaya</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="sewa : ${listPenyewaan}">
+                        <td th:text="${sewa.idPenyewaan}"></td>
+                        <td th:text="${sewa.pelanggan.nama}"></td>
+                        <td th:text="${sewa.kendaraan.merk}"></td>
+                        <td th:text="${sewa.kendaraan.platNomor}"></td>
+                        <td th:text="${sewa.tanggalSewa}"></td>
+                        <td th:text="${sewa.tanggalKembali}"></td>
+                        <td th:text="${sewa.durasiHari} + ' Hari'"></td>
+                        <td th:text="'Rp ' + ${sewa.totalBiaya}"></td>
+                        <td>
+                            <a th:href="@{/admin/delete-penyewaan/{id}(id=${sewa.idPenyewaan})}" 
+                               class="btn btn-sm btn-danger"
+                               onclick="return confirm('Apakah Anda yakin ingin menghapus transaksi penyewaan ini?')">
+                               Hapus
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

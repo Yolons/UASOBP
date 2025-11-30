@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Form Kendaraan</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <style>
+        body { background-color: #f8f9fa; }
+        .container { max-width: 800px; }
+        .card { border-radius: 10px; }
+        .card-header { background-color: #0d6efd; color: white; border-bottom: none; border-top-left-radius: 10px; border-top-right-radius: 10px; }
+    </style>
+    <script>
+        $(document).ready(function() {
+            $('#jenisKendaraan').change(function() {
+                var selectedType = $(this).val();
+                if (selectedType === 'mobil') {
+                    $('#mobilFields').show();
+                    $('#motorFields').hide();
+                    $('#formKendaraan').attr('action', '/admin/simpan-mobil');
+                } else if (selectedType === 'motor') {
+                    $('#mobilFields').hide();
+                    $('#motorFields').show();
+                    $('#formKendaraan').attr('action', '/admin/simpan-motor');
+                } else {
+                    $('#mobilFields').hide();
+                    $('#motorFields').hide();
+                    $('#formKendaraan').attr('action', '');
+                }
+            });
+
+            var initialType = '[[${type}]]';
+            var initialJenis = '[[${jenis}]]';
+
+            if (initialType === 'mobil') {
+                $('#jenisKendaraan').val('mobil').change();
+            } else if (initialType === 'motor') {
+                $('#jenisKendaraan').val('motor').change();
+            } else if (initialJenis === 'Mobil') {
+                $('#jenisKendaraan').val('mobil').change();
+            } else {
+                $('#jenisKendaraan').val('').change();
+            }
+        });
+    </script>
+</head>
+<body>
+    <nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+    <div class="container mt-5">
+        <div class="card shadow">
+            <div class="card-header">
+                <h2 class="mb-0">Form Tambah Kendaraan</h2>
+            </div>
+            <div class="card-body">
+                <form id="formKendaraan" action="#" method="POST">
+                    <div class="mb-3">
+                        <label for="platNomor" class="form-label">Plat Nomor</label>
+                        <input type="text" th:field="${kendaraan.platNomor}" id="platNomor" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="merk" class="form-label">Merk</label>
+                        <input type="text" th:field="${kendaraan.merk}" id="merk" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="tahun" class="form-label">Tahun</label>
+                        <input type="number" th:field="${kendaraan.tahun}" id="tahun" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="hargaSewaPerHari" class="form-label">Harga Sewa per Hari</label>
+                        <input type="number" step="0.01" th:field="${kendaraan.hargaSewaPerHari}" id="hargaSewaPerHari" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="jenisKendaraan" class="form-label">Jenis Kendaraan</label>
+                        <select id="jenisKendaraan" name="jenisKendaraan" class="form-select" required>
+                            <option value="">-- Pilih Jenis Kendaraan --</option>
+                            <option value="mobil">Mobil</option>
+                            <option value="motor">Motor</option>
+                        </select>
+                    </div>
+
+                    <!-- Mobil Fields -->
+                    <div id="mobilFields" th:object="${mobil}" style="display: none;">
+                        <h5 class="mt-4 mb-3">Detail Mobil</h5>
+                        <div class="mb-3">
+                            <label for="kapasitasPenumpang" class="form-label">Kapasitas Penumpang</label>
+                            <input type="number" th:field="*{kapasitasPenumpang}" id="kapasitasPenumpang" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label for="jenisTransmisiMobil" class="form-label">Jenis Transmisi</label>
+                            <input type="text" th:field="*{jenisTransmisi}" id="jenisTransmisiMobil" class="form-control">
+                        </div>
+                    </div>
+
+                    <!-- Motor Fields -->
+                    <div id="motorFields" th:object="${motor}" style="display: none;">
+                        <h5 class="mt-4 mb-3">Detail Motor</h5>
+                        <div class="mb-3">
+                            <label for="kapasitasMesin" class="form-label">Kapasitas Mesin (cc)</label>
+                            <input type="number" th:field="*{kapasitasMesin}" id="kapasitasMesin" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label for="jenisTransmisiMotor" class="form-label">Jenis Transmisi</label>
+                            <input type="text" th:field="*{jenisTransmisi}" id="jenisTransmisiMotor" class="form-control">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-success me-2">Simpan Kendaraan</button>
+                    <a th:href="@{/admin/dashboard}" class="btn btn-secondary">Batal</a>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

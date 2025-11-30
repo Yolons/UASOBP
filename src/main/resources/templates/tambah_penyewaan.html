@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Tambah Penyewaan</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container my-2">
+    <h1>Tambah Penyewaan Baru</h1>
+    <form action="#" th:action="@{/penyewaan/simpan}" th:object="${penyewaan}" method="POST">
+        <div class="form-group">
+            <label for="idPenyewaan">ID Penyewaan</label>
+            <input type="text" th:field="*{idPenyewaan}" id="idPenyewaan" class="form-control" required>
+        </div>
+        <div class="form-group">
+            <label for="tanggalSewa">Tanggal Sewa</label>
+            <input type="date" th:field="*{tanggalSewa}" id="tanggalSewa" class="form-control" required>
+        </div>
+        <div class="form-group">
+            <label for="tanggalKembali">Tanggal Kembali</label>
+            <input type="date" th:field="*{tanggalKembali}" id="tanggalKembali" class="form-control" required>
+        </div>
+        <div class="form-group">
+            <label for="pelanggan">Pelanggan</label>
+            <select th:field="*{pelanggan}" id="pelanggan" class="form-control" required>
+                <option th:each="pelanggan : ${listPelanggan}"
+                        th:value="${pelanggan.idOrang}"
+                        th:text="${pelanggan.nama}">
+                </option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="kendaraan">Kendaraan</label>
+            <select th:field="*{kendaraan}" id="kendaraan" class="form-control" required>
+                <option th:each="kendaraan : ${listKendaraan}"
+                        th:value="${kendaraan.platNomor}"
+                        th:text="${kendaraan.merk + ' - ' + kendaraan.platNomor}">
+                </option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-info">Simpan Penyewaan</button>
+    </form>
+</div>
+</body>
+</html>
